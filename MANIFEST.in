@@ -1,0 +1,3 @@
+include src/cpp/solver.cpp
+include README.md
+recursive-include docs *.png *.gif

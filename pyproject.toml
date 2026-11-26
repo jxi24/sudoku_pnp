@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "pybind11>=2.10"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sudoku-pnp"
+version = "0.1.0"
+description = "A visual depth-first Sudoku solver and checker that explains P vs NP"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "matplotlib>=3.5", "pillow>=9"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+sudoku-pnp = "sudoku_pnp.cli:main"
+
+[tool.setuptools]
+packages = ["sudoku_pnp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
