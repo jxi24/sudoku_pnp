@@ -20,6 +20,20 @@ You need Python 3.9 or newer. For the fast backend you also need a C++17 compile
 - **macOS:** `xcode-select --install`
 - **Windows:** "Desktop development with C++" from the Visual Studio Build Tools
 
+With [uv](https://docs.astral.sh/uv/) (recommended):
+
+```bash
+uv sync                          # creates .venv, builds the C++ backend, installs pytest
+uv run sudoku-pnp info           # shows which backends were built
+uv run pytest                    # run the tests
+uv build                         # build an sdist and wheel into dist/
+uv tool install .                # or: install the `sudoku-pnp` command globally
+```
+
+uv rebuilds the C++ backend automatically whenever `src/cpp/` or the build config changes. To force a rebuild, run `uv sync --reinstall-package sudoku-pnp`.
+
+Or with plain pip:
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate

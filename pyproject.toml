@@ -13,11 +13,25 @@ dependencies = ["numpy>=1.22", "matplotlib>=3.5", "pillow>=9"]
 [project.optional-dependencies]
 test = ["pytest>=7"]
 
+[dependency-groups]
+dev = ["pytest>=7"]
+
 [project.scripts]
 sudoku-pnp = "sudoku_pnp.cli:main"
 
 [tool.setuptools]
 packages = ["sudoku_pnp"]
+
+[tool.uv]
+# uv caches built wheels, so tell it to rebuild the C++ extension whenever
+# the build config or the C++ sources change.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "setup.py" },
+    { file = "src/cpp/**/*.cpp" },
+    { file = "src/cpp/**/*.h" },
+    { file = "src/cpp/**/*.hpp" },
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
